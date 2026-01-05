@@ -1,0 +1,53 @@
+let lang = "ar";
+let index = 0;
+let answers = [];
+let currentBlock = 1;
+
+const questions = {
+ar: [
+{q:"تأجل شغلك؟", axis:"discipline"},
+// … نكمل 50 سؤال
+],
+en: [
+{q:"Do you procrastinate?", axis:"discipline"},
+]
+};
+
+function setLang(l){
+lang = l;
+document.getElementById("langSelect").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+loadQuestion();
+}
+
+function loadQuestion(){
+document.getElementById("question").innerText =
+questions[lang][index].q;
+}
+
+function answer(val){
+answers.push({
+axis:questions[lang][index].axis,
+value:val
+});
+index++;
+
+if(index % 10 === 0 && index < 50){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("continueBox").classList.remove("hidden");
+return;
+}
+
+if(index < 50) loadQuestion();
+else showResult();
+}
+
+function continueQuiz(){
+document.getElementById("continueBox").classList.add("hidden");
+document.getElementById("quiz").classList.remove("hidden");
+loadQuestion();
+}
+
+function endQuiz(){
+showResult();
+}
